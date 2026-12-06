@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-outline { @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-green { @apply bg-emerald-600 text-white hover:bg-emerald-700; }
+  .btn-amber { @apply bg-amber-500 text-white hover:bg-amber-600; }
+  .btn-red { @apply bg-red-600 text-white hover:bg-red-700; }
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+  .input { @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100; }
+}
+
+/* ---------- Cetak (Print) ---------- */
+@media print {
+  html, body { background: #fff !important; }
+  #root { display: none !important; }
+  .no-print { display: none !important; }
+  .print-overlay {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .print-paper { box-shadow: none !important; max-width: none !important; padding: 0 !important; }
+  .avoid-break { break-inside: avoid; }
+  @page { size: A4 portrait; margin: 10mm; }
+}
