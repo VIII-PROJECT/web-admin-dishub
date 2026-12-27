@@ -21,7 +21,7 @@ export default function PlottingTab() {
     const [p, b, u] = await Promise.all([
       supabase.from('driver_plottings').select('*').order('id', { ascending: false }),
       supabase.from('buses').select('id, plate_number, hull_number').order('plate_number'),
-      supabase.from('users').select('id, name').eq('role', 'sopir_bus').order('name'),
+      supabase.from('users').select('id, name, is_active').eq('role', 'sopir_bus').order('name'),
     ])
     const err = p.error || b.error || u.error
     if (err) setError(err.message)
@@ -213,7 +213,9 @@ function PlottingForm({ row, buses, drivers, onClose, onSaved }) {
         <Field label="Sopir">
           <select className="input" value={form.driver_id} onChange={set('driver_id')}>
             <option value="">— pilih sopir —</option>
-            {drivers.map((d) => (
+            {drivers
+              .filter((d) => d.is_active !== false || String(d.id) === form.driver_id)
+              .map((d) => (
               <option key={d.id} value={d.id}>
                 {d.name}
               </option>

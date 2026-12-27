@@ -6,7 +6,7 @@ import { isConfigured } from '../lib/supabase.js'
 import ErrorBox from '../components/ErrorBox.jsx'
 
 export default function Login() {
-  const { user, login } = useAuth()
+  const { user, login, notice } = useAuth()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -58,10 +58,14 @@ export default function Login() {
           <div>
             <label className="mb-1 block text-sm font-medium text-slate-700">Username</label>
             <input
+              type="text"
               className="input"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               autoComplete="username"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               autoFocus
             />
           </div>
@@ -76,7 +80,7 @@ export default function Login() {
             />
           </div>
 
-          <ErrorBox message={error} />
+          <ErrorBox message={error || notice} />
 
           <button type="submit" className="btn btn-primary w-full py-2.5" disabled={loading || !isConfigured}>
             <KeyRound size={16} /> {loading ? 'Memeriksa...' : 'Masuk'}

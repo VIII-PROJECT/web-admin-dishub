@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './lib/auth.jsx'
 import Layout from './components/Layout.jsx'
+import Spinner from './components/Spinner.jsx'
 import Login from './pages/Login.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import DamageReports from './pages/DamageReports.jsx'
@@ -10,7 +11,8 @@ import FuelReports from './pages/FuelReports.jsx'
 import MasterData from './pages/MasterData.jsx'
 
 function Protected({ children }) {
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
+  if (loading) return <Spinner text="Memeriksa sesi..." />
   return user ? children : <Navigate to="/login" replace />
 }
 
